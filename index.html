@@ -3,223 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | Foodie Restaurant</title>
-    <link rel="stylesheet" href="admin.css">
+    <title>Restaurant Ordering and Billing System</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- ADMIN LOGIN -->
-    <div id="loginPage" class="login-container">
-        <div class="login-box">
-            <h1>🍽️ Foodie Restaurant</h1>
-            <h2>Admin Login</h2>
-
-            <input type="text" id="username" placeholder="Enter Username">
-            <input type="password" id="password" placeholder="Enter Password">
-
-            <button onclick="adminLogin()">Login</button>
-
-            <p id="loginMessage"></p>
-            <a href="index.html">Back to Restaurant</a>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            🍽️ FOODIE RESTAURANT
         </div>
-    </div>
 
-    <!-- ADMIN DASHBOARD -->
-    <div id="dashboardPage" style="display:none;">
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#myOrders">My Orders</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
 
-        <header>
-            <h2>🍽️ Foodie Admin Dashboard</h2>
-            <button onclick="adminLogout()">Logout</button>
-        </header>
-
-        <main class="dashboard">
-
-            <h1>Welcome, Admin!</h1>
-            <p>Manage your restaurant, customer orders and billing here.</p>
-
-            <!-- DASHBOARD STATISTICS -->
-            <div class="stats">
-
-                <div class="stat-card">
-                    <h3>Total Food Items</h3>
-                    <h2 id="totalFoods">0</h2>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Total Orders</h3>
-                    <h2 id="totalOrders">0</h2>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Pending Orders</h3>
-                    <h2 id="pendingOrders">0</h2>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Completed Orders</h3>
-                    <h2 id="completedOrders">0</h2>
-                </div>
-
-                <div class="stat-card">
-                    <h3>Total Sales</h3>
-                    <h2>₹<span id="totalSales">0.00</span></h2>
-                </div>
-
-            </div>
-
-            <!-- ORDER MANAGEMENT -->
-            <section class="table-section" id="orderManagement">
-
-                <h2>📋 Customer Order Management</h2>
-
-                <p>View customer orders and update their order status.</p>
-
-                <select id="orderStatusFilter" onchange="displayAdminOrders()">
-                    <option value="All">All Orders</option>
-                    <option value="Pending">Pending</option>
-                    <option value="Preparing">Preparing</option>
-                    <option value="Completed">Completed</option>
-                    <option value="Cancelled">Cancelled</option>
-                </select>
-
-                <div class="table-container">
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Order ID</th>
-                                <th>Customer Name</th>
-                                <th>Phone</th>
-                                <th>Food Items</th>
-                                <th>Order Type</th>
-                                <th>Bill Amount</th>
-                                <th>Date & Time</th>
-                                <th>Order Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="orderTableBody">
-                            <tr>
-                                <td colspan="9">No orders available yet.</td>
-                            </tr>
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </section>
-
-            <!-- FOOD MANAGEMENT FORM -->
-            <section class="form-section">
-
-                <h2 id="formTitle">Add New Food Item</h2>
-
-                <form id="foodForm">
-
-                    <input type="hidden" id="foodId">
-
-                    <label>Food Name</label>
-                    <input type="text" id="foodName"
-                           placeholder="Enter food name" required>
-
-                    <label>Category</label>
-                    <select id="foodCategory" required>
-                        <option value="">Select Category</option>
-                        <option>South Indian</option>
-                        <option>North Indian</option>
-                        <option>Starters</option>
-                        <option>Rice Items</option>
-                        <option>Chinese</option>
-                        <option>Juices</option>
-                        <option>Ice Creams</option>
-                        <option>Beverages</option>
-                        <option>Desserts</option>
-                    </select>
-
-                    <label>Selling Price (₹)</label>
-                    <input type="number" id="foodPrice"
-                           min="1" placeholder="Enter selling price" required>
-
-                    <!-- FOOD IMAGE UPLOAD -->
-                    <label for="foodImage">Upload Food Image</label>
-
-                    <input
-                        type="file"
-                        id="foodImage"
-                        accept="image/*"
-                    >
-
-                    <p class="image-help">
-                        Select a food photo from your laptop.
-                        JPG, PNG and other image formats are supported.
-                    </p>
-
-                    <div class="image-preview-box">
-                        <img id="imagePreview" alt="Food image preview">
-                        <p id="previewMessage">Image preview will appear here.</p>
-                    </div>
-
-                    <button type="button" id="removeImageButton"
-                            onclick="removeSelectedImage()">
-                        Remove Selected Image
-                    </button>
-
-                    <button type="submit" id="saveButton">
-                        Add Food Item
-                    </button>
-
-                    <button type="button" id="cancelButton"
-                            onclick="cancelEdit()" style="display:none;">
-                        Cancel Edit
-                    </button>
-
-                </form>
-
-            </section>
-
-            <!-- FOOD MENU TABLE -->
-            <section class="table-section">
-
-                <h2>🍽️ Food Menu Management</h2>
-
-                <input
-                    type="text"
-                    id="adminSearch"
-                    placeholder="Search food items..."
-                    oninput="displayAdminFoods()"
-                >
-
-                <div class="table-container">
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Image</th>
-                                <th>Food Name</th>
-                                <th>Category</th>
-                                <th>Price</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="foodTableBody"></tbody>
-                    </table>
-
-                </div>
-
-            </section>
-
-            <a class="back-link" href="index.html">
-                ← Back to Restaurant Website
+            <a href="admin.html" class="admin-nav-btn">
+                🔐 Admin Login
             </a>
 
-        </main>
-    </div>
+            <button onclick="showCart()">
+                My Cart 🛒 <span id="cartCount">0</span>
+            </button>
+        </nav>
+    </header>
 
-    <script src="admin.js"></script>
+    <!-- HOME SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Delicious Food, Delivered With Love!</h1>
+            <p>Explore our menu, choose your favourite dishes and enjoy a wonderful dining experience.</p>
+            <a href="#menu" class="hero-btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu-section" id="menu">
+        <h2>Our Delicious Menu</h2>
+        <p class="section-description">Choose your favourite food from our restaurant.</p>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for food..."
+            oninput="displayMenu()"
+        >
+
+        <div id="categoryButtons" class="category-buttons"></div>
+
+        <div id="menuContainer" class="menu-container"></div>
+    </section>
+
+    <!-- CART SECTION -->
+    <section class="cart-section" id="cartSection">
+        <h2>🛒 Your Shopping Cart</h2>
+
+        <div id="cartItems">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <div class="bill-summary">
+            <p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+            <p>GST (5%): ₹<span id="gst">0.00</span></p>
+            <h3>Total: ₹<span id="total">0.00</span></h3>
+        </div>
+
+        <h3>Customer Details</h3>
+
+        <input type="text" id="customerName" placeholder="Customer Name">
+        <input type="tel" id="customerPhone" placeholder="Phone Number">
+        <textarea id="customerAddress" placeholder="Address"></textarea>
+
+        <label for="orderType">Order Type</label>
+        <select id="orderType">
+            <option value="Dine In">Dine In</option>
+            <option value="Takeaway">Takeaway</option>
+        </select>
+
+        <button class="generate-btn" onclick="checkCustomerBeforeBill()">
+            Generate Bill
+        </button>
+    </section>
+
+    <!-- CUSTOMER ORDER TRACKING -->
+    <section class="table-section" id="myOrders">
+
+        <h2>📦 My Orders</h2>
+
+        <p>Check your previous orders and current order status.</p>
+
+        <button onclick="displayMyOrders()">
+            Refresh My Orders
+        </button>
+
+        <div id="customerOrders">
+            <p>Login to view your orders.</p>
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <h2>About Our Restaurant</h2>
+        <p>
+            Welcome to Foodie Restaurant! We offer delicious food prepared
+            with care and quality ingredients. Our ordering and billing
+            system makes ordering simple and convenient.
+        </p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <h2>Contact Us</h2>
+        <p>We are happy to serve you!</p>
+        <p>📞 Phone: +91 9876543210</p>
+        <p>📍 Location: Karnataka, India</p>
+    </section>
+
+    <!-- BILL PREVIEW -->
+    <div id="billPreviewOverlay" class="bill-overlay"></div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Foodie Restaurant | Restaurant Ordering and Billing System</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="food-images.js"></script>
+
+    <!-- CUSTOMER LOGIN CHECK -->
+    <script>
+        function checkCustomerBeforeBill() {
+
+            const customerData = localStorage.getItem("loggedInCustomer");
+
+            if (!customerData) {
+                sessionStorage.setItem(
+                    "customerReturnTo",
+                    "index.html#cartSection"
+                );
+
+                alert("Please login or register before placing your order.");
+
+                window.location.href = "customer-login.html";
+                return;
+            }
+
+            const customer = JSON.parse(customerData);
+
+            document.getElementById("customerName").value =
+                customer.name || "";
+
+            document.getElementById("customerPhone").value =
+                customer.phone || "";
+
+            generateBill();
+        }
+    </script>
 
 </body>
 </html>
