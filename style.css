@@ -1,0 +1,555 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf5;
+    color: #292929;
+}
+
+/* HEADER */
+
+header {
+    background: #222;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffb347;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #ffb347;
+}
+
+nav button {
+    background: #e87522;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 440px;
+    background:
+        linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600")
+        center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #e87522;
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.hero-btn:hover {
+    background: #c95b10;
+}
+
+/* MENU */
+
+.menu-section {
+    padding: 60px 6%;
+    text-align: center;
+}
+
+.menu-section h2,
+.cart-section h2,
+.about-section h2,
+.contact-section h2 {
+    font-size: 32px;
+    color: #a94712;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+#searchInput {
+    width: 100%;
+    max-width: 500px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+#searchInput:focus {
+    border-color: #e87522;
+}
+
+/* CATEGORIES */
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.category-btn {
+    border: 1px solid #e87522;
+    background: white;
+    color: #a94712;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #e87522;
+    color: white;
+}
+
+/* FOOD CARDS */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    text-align: left;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.14);
+}
+
+.menu-image {
+    height: 180px;
+    background: #f0e6dc;
+    overflow: hidden;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.menu-image-fallback {
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+}
+
+.menu-details {
+    padding: 18px;
+}
+
+.menu-details h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.menu-details p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.menu-details h4 {
+    color: #a94712;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.menu-details button {
+    width: 100%;
+    padding: 11px;
+    background: #e87522;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.menu-details button:hover {
+    background: #c95b10;
+}
+
+/* CART */
+
+.cart-section {
+    background: white;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+}
+
+.cart-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+
+.cart-item-info p {
+    color: #777;
+    margin-top: 5px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-controls button,
+.remove-item {
+    border: none;
+    background: #f1e3d8;
+    color: #a94712;
+    padding: 7px 11px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove-item {
+    background: #ffe4e4;
+    color: #c62828;
+}
+
+.bill-summary {
+    text-align: right;
+    padding: 20px 0;
+    line-height: 2;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 25px;
+}
+
+.bill-summary h3 {
+    color: #a94712;
+    font-size: 23px;
+}
+
+.cart-section > input,
+.cart-section > textarea,
+.cart-section > select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.cart-section textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background: #176b3a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.generate-btn:hover {
+    background: #10532d;
+}
+
+/* ABOUT AND CONTACT */
+
+.about-section,
+.contact-section {
+    padding: 55px 8%;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.about-section {
+    background: #f5e9dc;
+}
+
+.about-section p,
+.contact-section p {
+    max-width: 750px;
+    margin: 10px auto;
+    color: #555;
+}
+
+/* BILL PREVIEW OVERLAY */
+
+.bill-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* BILL PAPER */
+
+#printableBill {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #222222;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 5px 30px rgba(0,0,0,.3);
+    text-align: left;
+    margin: auto;
+}
+
+#printableBill h1 {
+    color: #176b3a;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#printableBill h3 {
+    color: #333333;
+    text-align: center;
+    margin: 12px 0;
+}
+
+#printableBill p {
+    color: #222222;
+    font-size: 15px;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+#printableBill hr {
+    border: none;
+    border-top: 2px solid #dddddd;
+    margin: 18px 0;
+}
+
+#printableBill table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    color: #222222;
+}
+
+#printableBill th,
+#printableBill td {
+    border: 1px solid #dddddd;
+    padding: 11px 8px;
+    text-align: left;
+    font-size: 14px;
+}
+
+#printableBill th {
+    background: #176b3a;
+    color: #ffffff;
+}
+
+#printableBill td {
+    background: #ffffff;
+    color: #222222;
+}
+
+#printableBill .bill-total {
+    text-align: right;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #dddddd;
+}
+
+#printableBill .bill-total p {
+    font-size: 16px;
+}
+
+#printableBill .bill-total h2 {
+    color: #176b3a;
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+#printableBill .thank-you {
+    color: #176b3a;
+    text-align: center;
+    margin: 25px 0;
+}
+
+/* BILL BUTTONS */
+
+.bill-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.bill-buttons button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    background: #176b3a;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bill-buttons button:last-child {
+    background: #e87522;
+}
+
+.bill-buttons button:hover {
+    opacity: .85;
+}
+
+/* FOOTER */
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .cart-section {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .menu-section {
+        padding: 40px 15px;
+    }
+
+    #printableBill {
+        padding: 18px;
+    }
+
+    #printableBill th,
+    #printableBill td {
+        padding: 7px 4px;
+        font-size: 12px;
+    }
+
+    .bill-buttons button {
+        width: 100%;
+    }
+}
